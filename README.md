@@ -6,9 +6,6 @@ Binary speech-versus-silence classification from magnetoencephalography (MEG) si
 
 The model combines three 1D convolutional layers for local temporal feature extraction with a two-layer Pre-LN Transformer encoder to model longer-range temporal dependencies. It uses sinusoidal positional encoding, adaptive average pooling and a linear classifier that returns a single logit.
 
-![CNN–Transformer architecture for MEG-based speech detection](architecture.png)
-
-The diagram shows tensor dimensions throughout the network, including the residual connections and feed-forward network inside each Transformer encoder layer. `B` denotes batch size.
 
 ## Dataset and Training
 
@@ -66,8 +63,7 @@ The macro F1 score is calculated as the mean of the two class-wise F1 scores. Th
    pip install pnpl torch numpy h5py matplotlib scikit-learn tqdm seaborn
    ```
 
-2. Open [`71_macro.ipynb`](71_macro.ipynb) using Jupyter or Google Colab.
+2. Open [`speech_detection.ipynb`](speech_detection.ipynb) using Jupyter or Google Colab.
 3. Set `base_path` to the LibriBrain data directory (the loader reads from `base_path/data/`).
 4. Configure the checkpoint and metrics output paths for your environment (mount Google Drive first if using the original Colab paths), then run the data-loading, model, training, and evaluation cells.
 
-**Reproducibility note:** Before rerunning, correct the training-curve path typo (`curves_pathpath`) and use a separate filename for the metrics text output. The original notebook’s train-time prediction threshold is applied to logits rather than sigmoid probabilities. Validation and test metrics use sigmoid probabilities. Despite the name of the loss wrapper, label smoothing is not applied in its implementation. The scores above are from the saved test output; the notebook has not been rerun for this README.
