@@ -1,0 +1,16 @@
+--- Testing Results ---
+Accuracy       : 0.8276
+F1 (Silence)   : 0.5230
+F1 (Speech)    : 0.8948
+Precision      : Silence=0.6537, Speech=0.8570
+Recall         : Silence=0.4358, Speech=0.9361
+
+Classification Report:
+              precision    recall  f1-score   support
+
+     Silence       0.65      0.44      0.52     10417
+      Speech       0.86      0.94      0.89     37621
+
+    accuracy                           0.83     48038
+   macro avg       0.76      0.69      0.71     48038
+weighted avg       0.81      0.83      0.81     48038
